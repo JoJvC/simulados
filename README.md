@@ -29,6 +29,28 @@ Educação Ambiental e Sustentabilidade (10).
 
 Dificuldade: 29 Fácil · 67 Média · 32 Difícil.
 
+### `ti/`
+
+Conhecimentos Específicos de três provas Cesgranrio de Análise de Sistemas / Processos de
+Negócio, organizados pelos 9 blocos da Ênfase 5 do edital Transpetro 2026 — 123 questões.
+
+| Prova | Cargo | Questões |
+|---|---|---|
+| Petrobras 2018 | Analista de Sistemas Júnior – Processos de Negócio | 35 |
+| Transpetro 2018 | Analista de Sistemas Júnior – Processos de Negócio | 39 |
+| Transpetro 2023 | Análise de Sistemas – Processos de Negócios | 49 |
+
+Blocos: Arquitetura de Dados (29) · Gerenciamento de Projetos e Produtos (19) · Processos de
+Negócio (10) · Gestão e Governança de TI (7) · Engenharia de Software (17) · UX (5) ·
+Análise de Dados e BI (7) · Lógica Matemática (10) · Segurança da Informação (19).
+
+Dificuldade: 53 Fácil · 52 Média · 18 Difícil. Aderência ao edital: 111 Direta · 12 Parcial
+(filtro próprio na tela inicial). 27 questões fora do edital ficaram de fora.
+
+Cada questão tem o recorte da prova original em `ti/imagens/` (WebP). As 9 que dependem de
+figura (diagramas E-R, Venn, tabelas) já abrem com a imagem; nas demais, o botão
+**Ver questão original** mostra o recorte.
+
 ## Funcionalidades de cada simulado
 
 - Filtros por bloco temático, prova e dificuldade.
@@ -44,9 +66,13 @@ Dificuldade: 29 Fácil · 67 Média · 32 Difícil.
 ```
 .
 ├── index.html          hub com os cartões dos simulados
-└── veterinaria/
-    ├── index.html      interface, lógica e relatório
-    └── questoes.js     window.QUESTOES = [ ... ]
+├── veterinaria/
+│   ├── index.html      interface, lógica e relatório
+│   └── questoes.js     window.QUESTOES = [ ... ]
+└── ti/
+    ├── index.html      idem, + filtro de aderência e imagem da questão
+    ├── questoes.js
+    └── imagens/        recorte de cada questão (WebP)
 ```
 
 ## Formato dos dados
@@ -73,6 +99,10 @@ window.QUESTOES = [
   }
 ]
 ```
+
+O simulado de TI acrescenta três campos opcionais: `"banca"`, `"aderencia"`
+(`"Direta"` | `"Parcial"`) e `"imagem"` (caminho relativo do recorte, ex.
+`"imagens/transpetro_2023_q27.webp"`).
 
 A página monta os filtros a partir dos valores encontrados no array, então acrescentar
 provas ou corrigir uma classificação é só editar `questoes.js`. Se uma prova tiver 4
